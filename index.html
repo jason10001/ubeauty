@@ -4,13 +4,531 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Momentify - 订阅计划</title>
-    <link rel="stylesheet" href="styles.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-orange: #ff9500;
+            --dark-bg: #0a0e27;
+            --card-dark: #1a1f3a;
+            --card-brown: #2a2416;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --text-muted: #686868;
+            --border-color: #3a3f5a;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 390px;
+            margin: 0 auto;
+            background-color: var(--dark-bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 20px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: transform 0.2s;
+        }
+
+        .back-btn:active {
+            transform: scale(0.9);
+        }
+
+        .back-btn svg {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+        }
+
+        .header-title {
+            font-size: 20px;
+            font-weight: 600;
+            flex: 1;
+            text-align: center;
+        }
+
+        .header-badges {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 2px solid;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .discount-badge {
+            border-color: var(--primary-orange);
+            color: var(--primary-orange);
+        }
+
+        .coins-badge,
+        .days-badge {
+            border-color: var(--text-muted);
+            color: var(--text-secondary);
+        }
+
+        .badge-icon {
+            font-size: 16px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 20px;
+            padding: 0 20px 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tab {
+            padding: 12px 0;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            background: none;
+            border: none;
+        }
+
+        .tab.active {
+            color: var(--text-primary);
+            border-bottom-color: var(--primary-orange);
+        }
+
+        /* Plans Section */
+        .plans-section {
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .plan-card {
+            background-color: var(--card-dark);
+            border: 2px solid transparent;
+            border-radius: 20px;
+            padding: 20px;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .plan-card.featured {
+            background-color: var(--card-brown);
+            border-color: var(--primary-orange);
+        }
+
+        .plan-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .plan-badges {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .bonus-badge,
+        .value-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .bonus-badge {
+            background: linear-gradient(135deg, #ff9500 0%, #ff6b35 100%);
+            color: white;
+        }
+
+        .value-badge {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            color: white;
+        }
+
+        .fire-icon,
+        .smile-icon {
+            font-size: 14px;
+        }
+
+        .plan-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .plan-price {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+
+        .currency {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        .amount {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-orange);
+        }
+
+        .period {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-left: 4px;
+        }
+
+        .plan-total {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary-orange);
+            margin-bottom: 16px;
+        }
+
+        .total-icon {
+            font-size: 18px;
+        }
+
+        .plan-details {
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--primary-orange);
+        }
+
+        .detail-icon {
+            font-size: 16px;
+        }
+
+        .detail-text {
+            font-weight: 500;
+        }
+
+        .detail-conversion {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .plan-card.featured .detail-item {
+            color: var(--primary-orange);
+        }
+
+        .plan-card.pro-card .detail-item {
+            color: var(--text-secondary);
+        }
+
+        .plan-card.lite-card .detail-item {
+            color: var(--text-secondary);
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            background-color: var(--card-brown);
+            border-radius: 20px;
+            padding: 24px 20px;
+            margin: 0 20px 24px;
+        }
+
+        .benefits-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--primary-orange);
+        }
+
+        .benefits-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .benefit-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .benefit-content {
+            flex: 1;
+        }
+
+        .benefit-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-orange);
+            margin-bottom: 4px;
+        }
+
+        .benefit-extra {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Subscribe Button */
+        .subscribe-btn {
+            background: linear-gradient(135deg, #ff9500 0%, #ff6b35 100%);
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 28px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 0 20px 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(255, 149, 0, 0.3);
+        }
+
+        .subscribe-btn:active {
+            transform: scale(0.98);
+            box-shadow: 0 4px 12px rgba(255, 149, 0, 0.2);
+        }
+
+        .subscribe-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 28px rgba(255, 149, 0, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .terms-link {
+            color: #ff6b9d;
+            text-decoration: underline;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .terms-link:hover {
+            color: var(--primary-orange);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--card-dark);
+            border-radius: 20px;
+            padding: 24px;
+            max-width: 300px;
+            text-align: center;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .modal-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-btn.confirm {
+            background: linear-gradient(135deg, #ff9500 0%, #ff6b35 100%);
+            color: white;
+        }
+
+        .modal-btn.cancel {
+            background-color: var(--card-brown);
+            color: var(--text-primary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .container {
+                max-width: 100%;
+            }
+
+            .header {
+                padding: 12px 16px;
+            }
+
+            .header-title {
+                font-size: 18px;
+            }
+
+            .header-badges {
+                gap: 8px;
+            }
+
+            .badge {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+
+            .plan-card {
+                padding: 16px;
+            }
+
+            .plan-name {
+                font-size: 18px;
+            }
+
+            .amount {
+                font-size: 24px;
+            }
+
+            .benefits-section {
+                padding: 20px 16px;
+                margin: 0 16px 20px;
+            }
+
+            .subscribe-btn {
+                margin: 0 16px 12px;
+                padding: 14px 20px;
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .header-badges {
+                gap: 6px;
+                flex-wrap: wrap;
+            }
+
+            .badge {
+                padding: 5px 10px;
+                font-size: 11px;
+            }
+
+            .plan-card {
+                padding: 12px;
+            }
+
+            .benefit-item {
+                gap: 12px;
+            }
+
+            .benefit-icon {
+                font-size: 20px;
+            }
+        }
+    </style>
 </head>
 <body>
     <div class="container">
         <!-- Header -->
         <header class="header">
-            <button class="back-btn">
+            <button class="back-btn" onclick="handleBack()">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                     <path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round"/>
                 </svg>
@@ -34,14 +552,14 @@
 
         <!-- Tab Navigation -->
         <div class="tabs">
-            <div class="tab active">Purchase Plan</div>
-            <div class="tab">Other Plan</div>
+            <button class="tab active" onclick="switchTab(this, 'purchase')">Purchase Plan</button>
+            <button class="tab" onclick="switchTab(this, 'other')">Other Plan</button>
         </div>
 
         <!-- Plan Cards -->
         <section class="plans-section">
             <!-- Plus Plan -->
-            <div class="plan-card plus-card featured">
+            <div class="plan-card plus-card featured" onclick="selectPlan('Plus', 39.99)">
                 <div class="plan-badges">
                     <span class="bonus-badge">
                         <span class="fire-icon">🔥</span>
@@ -68,7 +586,7 @@
             </div>
 
             <!-- Pro Plan -->
-            <div class="plan-card pro-card">
+            <div class="plan-card pro-card" onclick="selectPlan('Pro', 69.99)">
                 <div class="plan-badges">
                     <span class="value-badge">
                         <span class="smile-icon">😊</span>
@@ -95,7 +613,7 @@
             </div>
 
             <!-- Lite Plan -->
-            <div class="plan-card lite-card">
+            <div class="plan-card lite-card" onclick="selectPlan('Lite', 19.99)">
                 <div class="plan-name">Lite</div>
                 <div class="plan-price">
                     <span class="currency">$</span>
@@ -153,14 +671,113 @@
         </section>
 
         <!-- CTA Button -->
-        <button class="subscribe-btn">Subscribe now</button>
+        <button class="subscribe-btn" onclick="handleSubscribe()">Subscribe now</button>
 
         <!-- Footer -->
         <footer class="footer">
-            <p>Pay to agree to mbeauty's paid <a href="#" class="terms-link">services agreement</a></p>
+            <p>Pay to agree to mbeauty's paid <a href="#" class="terms-link" onclick="handleTerms(event)">services agreement</a></p>
         </footer>
     </div>
 
-    <script src="script.js"></script>
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-title" id="modalTitle">确认订阅</div>
+            <div class="modal-text" id="modalText">您确定要订阅此计划吗？</div>
+            <div class="modal-buttons">
+                <button class="modal-btn cancel" onclick="closeModal()">取消</button>
+                <button class="modal-btn confirm" onclick="confirmAction()">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedPlan = null;
+        let selectedPrice = null;
+        let modalAction = null;
+
+        // 选择计划
+        function selectPlan(plan, price) {
+            selectedPlan = plan;
+            selectedPrice = price;
+            console.log(`✨ 选择了计划: ${plan} - $${price}`);
+            
+            // 显示选中效果
+            document.querySelectorAll('.plan-card').forEach(card => {
+                card.style.opacity = '0.6';
+            });
+            event.currentTarget.style.opacity = '1';
+        }
+
+        // 处理返回按钮
+        function handleBack() {
+            console.log('👈 返回按钮被点击');
+            alert('返回上一页');
+        }
+
+        // 切换标签页
+        function switchTab(btn, tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            console.log(`📑 切换到: ${tab}`);
+        }
+
+        // 处理订阅
+        function handleSubscribe() {
+            if (!selectedPlan) {
+                alert('请先选择一个计划');
+                return;
+            }
+
+            modalAction = 'subscribe';
+            document.getElementById('modalTitle').textContent = `确认订阅 ${selectedPlan} 计划`;
+            document.getElementById('modalText').textContent = `您即将订阅 ${selectedPlan} 计划，价格为 $${selectedPrice}/年`;
+            openModal();
+        }
+
+        // 处理服务条款
+        function handleTerms(e) {
+            e.preventDefault();
+            modalAction = 'terms';
+            document.getElementById('modalTitle').textContent = '服务条款';
+            document.getElementById('modalText').textContent = '我们的服务条款已为您准备好，请审阅。';
+            openModal();
+        }
+
+        // 打开模态框
+        function openModal() {
+            document.getElementById('modal').classList.add('active');
+        }
+
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            modalAction = null;
+        }
+
+        // 确认操作
+        function confirmAction() {
+            if (modalAction === 'subscribe') {
+                console.log(`🎉 确认订阅: ${selectedPlan} 计划 - $${selectedPrice}`);
+                alert(`✅ 订阅成功！\n\n您已订阅 ${selectedPlan} 计划\n价格: $${selectedPrice}/年\n\n感谢您的支持！`);
+            } else if (modalAction === 'terms') {
+                console.log('✅ 用户同意了服务条款');
+                alert('您已同意我们的服务条款');
+            }
+            closeModal();
+        }
+
+        // 页面加载完成
+        window.addEventListener('load', function() {
+            console.log('✅ Momentify 订阅页面已加载完成');
+            console.log('📱 响应式设计 - 390px 移动优化');
+            console.log('🎨 深色主题设计，完全匹配 Figma 原稿');
+        });
+
+        // 监听窗口大小变化
+        window.addEventListener('resize', function() {
+            console.log(`📐 窗口大小: ${window.innerWidth}px x ${window.innerHeight}px`);
+        });
+    </script>
 </body>
 </html>
