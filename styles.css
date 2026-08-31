@@ -5,22 +5,24 @@
 }
 
 :root {
-    --primary-color: #667eea;
-    --secondary-color: #764ba2;
-    --accent-color: #f5576c;
-    --text-dark: #2d3748;
-    --text-light: #718096;
-    --bg-light: #f7fafc;
-    --bg-white: #ffffff;
-    --border-radius: 16px;
-    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.15);
+    --primary-orange: #ff9500;
+    --dark-bg: #0a0e27;
+    --card-dark: #1a1f3a;
+    --card-brown: #2a2416;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --text-muted: #686868;
+    --border-color: #3a3f5a;
+}
+
+html, body {
+    height: 100%;
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
-    background-color: var(--bg-light);
-    color: var(--text-dark);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-primary);
     line-height: 1.6;
     overflow-x: hidden;
 }
@@ -28,312 +30,428 @@ body {
 .container {
     max-width: 390px;
     margin: 0 auto;
-    background-color: var(--bg-white);
+    background-color: var(--dark-bg);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    padding-bottom: 20px;
 }
 
-/* Header Styles */
+/* Header */
 .header {
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-    color: white;
-    padding: 40px 20px;
-    text-align: center;
-    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
 }
 
-.header-content {
-    animation: slideDown 0.6s ease-out;
-}
-
-.logo {
-    font-size: 32px;
-    font-weight: 800;
-    margin-bottom: 8px;
-    letter-spacing: 1px;
-}
-
-.tagline {
-    font-size: 14px;
-    opacity: 0.9;
-    font-weight: 300;
-}
-
-/* Main Content */
-.main-content {
-    flex: 1;
-    padding: 30px 20px;
-}
-
-/* Wallpaper Section */
-.wallpaper-section {
-    margin-bottom: 40px;
-}
-
-.wallpaper-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-}
-
-.wallpaper-card {
-    border-radius: var(--border-radius);
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    transition: all 0.3s ease;
+.back-btn {
+    background: none;
+    border: none;
+    color: var(--text-primary);
     cursor: pointer;
-    animation: fadeInUp 0.6s ease-out;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
 }
 
-.wallpaper-card:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-hover);
+.back-btn svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
 }
 
-.wallpaper-image {
-    width: 100%;
-    height: 150px;
-    background-size: cover;
-    background-position: center;
-}
-
-.wallpaper-info {
-    padding: 16px;
-    background-color: var(--bg-white);
-}
-
-.wallpaper-info h3 {
-    font-size: 14px;
+.header-title {
+    font-size: 20px;
     font-weight: 600;
-    margin-bottom: 4px;
-    color: var(--text-dark);
-}
-
-.wallpaper-desc {
-    font-size: 12px;
-    color: var(--text-light);
-}
-
-/* Features Section */
-.features-section {
-    margin-bottom: 40px;
-}
-
-.features-section h2 {
-    font-size: 22px;
-    font-weight: 700;
-    margin-bottom: 24px;
+    flex: 1;
     text-align: center;
-    color: var(--text-dark);
 }
 
-.features-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
+.header-badges {
+    display: flex;
+    gap: 12px;
+    align-items: center;
 }
 
-.feature-item {
-    padding: 20px;
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
-    border-radius: var(--border-radius);
-    text-align: center;
+.badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 2px solid;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.discount-badge {
+    border-color: var(--primary-orange);
+    color: var(--primary-orange);
+}
+
+.coins-badge,
+.days-badge {
+    border-color: var(--text-muted);
+    color: var(--text-secondary);
+}
+
+.badge-icon {
+    font-size: 16px;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: 20px;
+    padding: 0 20px 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tab {
+    padding: 12px 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
     transition: all 0.3s ease;
 }
 
-.feature-item:hover {
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
-    transform: scale(1.02);
+.tab.active {
+    color: var(--text-primary);
+    border-bottom-color: var(--primary-orange);
 }
 
-.feature-icon {
-    font-size: 32px;
+/* Plans Section */
+.plans-section {
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.plan-card {
+    background-color: var(--card-dark);
+    border: 2px solid transparent;
+    border-radius: 20px;
+    padding: 20px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.plan-card.featured {
+    background-color: var(--card-brown);
+    border-color: var(--primary-orange);
+}
+
+.plan-card:hover {
+    transform: translateY(-4px);
+}
+
+.plan-badges {
+    display: flex;
+    gap: 12px;
     margin-bottom: 12px;
 }
 
-.feature-item h4 {
+.bonus-badge,
+.value-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.bonus-badge {
+    background: linear-gradient(135deg, #ff9500 0%, #ff6b35 100%);
+    color: white;
+}
+
+.value-badge {
+    background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+    color: white;
+}
+
+.fire-icon,
+.smile-icon {
+    font-size: 14px;
+}
+
+.plan-name {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.currency {
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+
+.amount {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary-orange);
+}
+
+.period {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-left: 4px;
+}
+
+.plan-total {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     font-size: 16px;
     font-weight: 600;
+    color: var(--primary-orange);
+    margin-bottom: 16px;
+}
+
+.total-icon {
+    font-size: 18px;
+}
+
+.plan-details {
+    border-top: 1px solid var(--border-color);
+    padding-top: 12px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     margin-bottom: 8px;
-    color: var(--text-dark);
-}
-
-.feature-item p {
-    font-size: 13px;
-    color: var(--text-light);
-}
-
-/* CTA Section */
-.cta-section {
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-    border-radius: var(--border-radius);
-    padding: 30px 20px;
-    text-align: center;
-    color: white;
-    margin-bottom: 30px;
-    box-shadow: var(--shadow);
-}
-
-.cta-section h2 {
-    font-size: 24px;
-    font-weight: 700;
-    margin-bottom: 8px;
-}
-
-.cta-section p {
     font-size: 14px;
-    opacity: 0.9;
-    margin-bottom: 20px;
+    color: var(--primary-orange);
 }
 
-.cta-button {
-    background-color: white;
-    color: var(--primary-color);
-    border: none;
-    padding: 14px 40px;
-    border-radius: 25px;
+.detail-icon {
+    font-size: 16px;
+}
+
+.detail-text {
+    font-weight: 500;
+}
+
+.detail-conversion {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.plan-card.featured .detail-item {
+    color: var(--primary-orange);
+}
+
+.plan-card.pro-card .detail-item {
+    color: var(--text-secondary);
+}
+
+.plan-card.lite-card .detail-item {
+    color: var(--text-secondary);
+}
+
+/* Benefits Section */
+.benefits-section {
+    background-color: var(--card-brown);
+    border-radius: 20px;
+    padding: 24px 20px;
+    margin: 0 20px 24px;
+}
+
+.benefits-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--primary-orange);
+}
+
+.benefits-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.benefit-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.benefit-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.benefit-content {
+    flex: 1;
+}
+
+.benefit-name {
     font-size: 14px;
     font-weight: 600;
+    color: var(--primary-orange);
+    margin-bottom: 4px;
+}
+
+.benefit-extra {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Subscribe Button */
+.subscribe-btn {
+    background: linear-gradient(135deg, #ff9500 0%, #ff6b35 100%);
+    color: white;
+    border: none;
+    padding: 16px 24px;
+    border-radius: 28px;
+    font-size: 16px;
+    font-weight: 600;
     cursor: pointer;
+    margin: 0 20px 16px;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 8px 20px rgba(255, 149, 0, 0.3);
 }
 
-.cta-button:active {
+.subscribe-btn:active {
     transform: scale(0.98);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 12px rgba(255, 149, 0, 0.2);
 }
 
-.cta-button:hover {
-    background-color: var(--bg-light);
+.subscribe-btn:hover {
     transform: scale(1.02);
+    box-shadow: 0 12px 28px rgba(255, 149, 0, 0.4);
 }
 
 /* Footer */
 .footer {
-    border-top: 1px solid #e2e8f0;
-    padding: 20px;
     text-align: center;
-    background-color: var(--bg-light);
+    padding: 20px;
     font-size: 12px;
-    color: var(--text-light);
+    color: var(--text-muted);
 }
 
-.footer p {
-    margin-bottom: 12px;
+.terms-link {
+    color: #ff6b9d;
+    text-decoration: underline;
+    cursor: pointer;
 }
 
-.footer-links {
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    flex-wrap: wrap;
-}
-
-.footer-links a {
-    color: var(--primary-color);
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.footer-links a:hover {
-    color: var(--secondary-color);
-}
-
-/* Animations */
-@keyframes slideDown {
-    from {
-        opacity: 0;
-        transform: translateY(-20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.terms-link:hover {
+    color: var(--primary-orange);
 }
 
 /* Responsive Design */
 @media (max-width: 480px) {
-    .header {
-        padding: 30px 16px;
-    }
-
-    .logo {
-        font-size: 28px;
-    }
-
-    .main-content {
-        padding: 20px 16px;
-    }
-
-    .wallpaper-grid {
-        gap: 12px;
-    }
-
-    .wallpaper-image {
-        height: 130px;
-    }
-
-    .features-section h2,
-    .cta-section h2 {
-        font-size: 20px;
-    }
-
-    .cta-button {
-        padding: 12px 32px;
-        font-size: 13px;
-    }
-}
-
-@media (max-width: 360px) {
     .container {
         max-width: 100%;
     }
 
     .header {
-        padding: 25px 12px;
+        padding: 12px 16px;
     }
 
-    .logo {
+    .header-title {
+        font-size: 18px;
+    }
+
+    .header-badges {
+        gap: 8px;
+    }
+
+    .badge {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .plan-card {
+        padding: 16px;
+    }
+
+    .plan-name {
+        font-size: 18px;
+    }
+
+    .amount {
         font-size: 24px;
     }
 
-    .main-content {
-        padding: 16px 12px;
+    .benefits-section {
+        padding: 20px 16px;
+        margin: 0 16px 20px;
     }
 
-    .wallpaper-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-
-    .wallpaper-image {
-        height: 160px;
+    .subscribe-btn {
+        margin: 0 16px 12px;
+        padding: 14px 20px;
+        font-size: 15px;
     }
 }
 
-/* Light and Dark Mode Support */
-@media (prefers-color-scheme: dark) {
-    :root {
-        --text-dark: #f7fafc;
-        --text-light: #cbd5e0;
-        --bg-light: #1a202c;
-        --bg-white: #2d3748;
+@media (max-width: 360px) {
+    .header-badges {
+        gap: 6px;
+        flex-wrap: wrap;
     }
 
-    body {
-        background-color: #1a202c;
+    .badge {
+        padding: 5px 10px;
+        font-size: 11px;
+    }
+
+    .plan-card {
+        padding: 12px;
+    }
+
+    .benefit-item {
+        gap: 12px;
+    }
+
+    .benefit-icon {
+        font-size: 20px;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: light) {
+    :root {
+        --dark-bg: #f5f5f5;
+        --card-dark: #ffffff;
+        --card-brown: #fafafa;
+        --text-primary: #1a1a1a;
+        --text-secondary: #666666;
+        --text-muted: #999999;
+        --border-color: #e0e0e0;
+    }
+
+    .header {
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .plan-card {
+        background-color: var(--card-dark);
+        border: 2px solid #e0e0e0;
+    }
+
+    .plan-card.featured {
+        border-color: var(--primary-orange);
     }
 }
